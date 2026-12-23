@@ -15,10 +15,16 @@ install_fika() {
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
     # Download and extract the fika release
-    curl -fsSL "$FIKA_URL" -o "${tmp}/fika.zip" || { echo "[fika] ERROR: failed to download ${FIKA_URL}" >&2; exit 1; }
+    if ! curl -fsSL "$FIKA_URL" -o "${tmp}/fika.zip"; then
+        echo "[fika] ERROR: failed to download ${FIKA_URL}" >&2
+        exit 1
+    fi
     busybox unzip -q "${tmp}/fika.zip" -d "$tmp"
     src="${tmp}/SPT_Runtime/user/mods/fika-server"
-    [ -d "$src" ] || { echo "[fika] ERROR: fika-server not found in ${FIKA_URL}" >&2; exit 1; }
+    if [ ! -d "$src" ]; then
+        echo "[fika] ERROR: fika-server not found in ${FIKA_URL}" >&2
+        exit 1
+    fi
 
     # Move the current install to the backup dir
     backup=
@@ -45,7 +51,7 @@ install_fika() {
 
 # Check installed fika version
 if [ -f "${FIKA_DIR}/FikaServer.dll" ]; then
-    installed=$(cat "$VERSION_FILE" 2>/dev/null || echo unknown)
+    installed=$(cat "$VERSION_FILE" 2> /dev/null || echo unknown)
 else
     installed=none
 fi
