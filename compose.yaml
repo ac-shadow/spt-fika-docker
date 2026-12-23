@@ -1,0 +1,9 @@
+# Compose for local development
+services:
+  spt-fika:
+    container_name: spt-fika-dev
+    build: .
+    ports:
+      - 6969:6969
+    volumes:
+      - ./user:/opt/spt/user
