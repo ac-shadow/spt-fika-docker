@@ -1,4 +1,4 @@
-FROM ghcr.io/sp-tushonka/server-csharp:5.0.0@sha256:2050ecbdce9f5e8ff40fa7148adc822f3e94a62ca497f554cac53347ca8204d7
+FROM ghcr.io/sp-tushonka/server-csharp:5.0.1@sha256:9edec63d11e32f6ccdc594f752294858421601b81636d87c3c54f349f6b17d4a
 
 # Copy busybox which provides `unzip` so we don't need to install it manually.
 COPY --from=busybox:1.37-musl@sha256:ab3c17bffe320906cb217e1ef8d840a2c188a4a133b53216f6f10acb6360981d \
